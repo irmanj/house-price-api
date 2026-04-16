@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 import numpy as np
 import joblib
+from app.schema import HouseRequest
 
 app = FastAPI()
 
@@ -11,18 +12,11 @@ def home():
     return {"message" : "API is running"}
 
 @app.post("/predict")
-def predict(data: dict):
+def predict(data: HouseRequest):
     try:
-        luas = data["luas"]
-        kamar = data["kamar"]
-
-        input_data = np.array([[luas, kamar]])
-
-        pred = model.predict(input_data)[0]
-
-        return {
-            "harga_prediksi": int(pred)
-        }
+        input_data = [[data.luas, data.kamar]]
+        pred = model.predict(input_data)
+        return {"harga": pred[0]}
     
     except Exception as e:
         return {"error": str(e)}

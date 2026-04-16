@@ -2,10 +2,14 @@ from fastapi import FastAPI
 import numpy as np
 import joblib
 from app.schema import HouseRequest
+import os
 
 app = FastAPI()
 
-model = joblib.load("model/model.pkl")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+model_path = os.path.join(BASE_DIR, "..", "model", "model.pkl")
+
+model = joblib.load(model_path)
 
 @app.get("/")
 def home():
